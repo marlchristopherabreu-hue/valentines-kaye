@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 350px;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 26px;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        .buttons {
+            position: relative;
+            height: 150px;
+        }
+
+        button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            position: absolute;
+            transition: transform 0.2s ease;
+        }
+
+        .yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        .no {
+            background-color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Happy Valentine’s Day, Kaye 💕</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+        <button class="yes" id="yesBtn">Yes 💖</button>
+        <button class="no" id="noBtn">No 😢</button>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const buttonsArea = noBtn.parentElement;
+
+    // NO button moves randomly
+    function moveNoButton() {
+        const parentWidth = buttonsArea.offsetWidth - noBtn.offsetWidth;
+        const parentHeight = buttonsArea.offsetHeight - noBtn.offsetHeight;
+
+        const x = Math.random() * parentWidth;
+        const y = Math.random() * parentHeight;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    // YES button dances
+    function danceYesButton() {
+        const parentWidth = buttonsArea.offsetWidth - yesBtn.offsetWidth;
+        const parentHeight = buttonsArea.offsetHeight - yesBtn.offsetHeight;
+
+        const x = Math.random() * parentWidth;
+        const y = Math.random() * parentHeight;
+
+        yesBtn.style.transform = `translate(${x}px, ${y}px) scale(1.3)`;
+    }
+
+    function resetYesButton() {
+        yesBtn.style.transform = `translate(0px, 0px) scale(1)`;
+    }
+
+    yesBtn.addEventListener("mouseover", danceYesButton);
+    yesBtn.addEventListener("touchstart", danceYesButton);
+    yesBtn.addEventListener("mouseout", resetYesButton);
+    yesBtn.addEventListener("touchend", resetYesButton);
+
+    // YES click goes to love page
+    yesBtn.addEventListener("click", () => {
+        window.location.href = "love.html";
+    });
+
+    // Initialize button positions
+    moveNoButton();
+    resetYesButton();
+</script>
+
+</body>
+</html>
